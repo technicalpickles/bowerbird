@@ -1,7 +1,5 @@
 # Test Harness & CI Hardening Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make `scripts/test.sh` safe to run on a machine with the real bowerbird LaunchAgent loaded, fix the `bowerbird stop` early-return that leaks pid-file daemons, stop the intermittent ENOTCONN bench crash from redding main, and land two small ci.yml wins (bench-job cargo cache, per-PR cross-target check).
 
 **Architecture:** Four independent fixes on one branch. The stop bug gets a product-level env seam (`BOWERBIRD_LAUNCH_AGENT_LABEL`) plus a behavior fix (sweep the pid-file path after a bootout instead of early-returning); the test suites get the seam wired into every command helper, with a `scripts/test.sh` export as backstop. The bench harness tolerates a benign peer-close race. The CI changes are pure ci.yml edits verified by the PR's own runs.
