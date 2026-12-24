@@ -106,7 +106,7 @@ Run the workspace suite via `scripts/test.sh`, never raw `cargo test` (project r
 
 ### Git intelligence
 
-Recent main history is the test-harness/CI hardening PR #40 (label-isolation seam, stop sweep fix, bench ENOTCONN tolerance, bench-job caching, cross-target check) plus 5.13's consolidation. Docs-relevant residue: scripts/test.sh is now safe on a daemon-loaded machine (above), CI's macOS row got ~20s slower (cross-target check), and `docs/superpowers/plans/` now exists (not reader-facing; ignore).
+Recent main history is the test-harness/CI hardening PR #40 (label-isolation seam, stop sweep fix, bench ENOTCONN tolerance, bench-job caching, cross-target check) plus 5.13's consolidation. Docs-relevant residue: scripts/test.sh is now safe on a daemon-loaded machine (above), CI's macOS row got ~20s slower (cross-target check), and `docs/plans/` now exists (not reader-facing; ignore).
 
 ### Web research
 
